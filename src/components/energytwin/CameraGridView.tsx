@@ -9,14 +9,12 @@ interface CameraGridViewProps {
   rooms: RoomState[];
   timeMinutes: number;
   onInspectRoom: (roomId: string) => void;
-  onOpenAr: () => void;
 }
 
 export default function CameraGridView({
   rooms,
   timeMinutes,
   onInspectRoom,
-  onOpenAr,
 }: CameraGridViewProps) {
   const [floorFilter, setFloorFilter] = useState<number>(0);
 
@@ -71,13 +69,6 @@ export default function CameraGridView({
               {f.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={onOpenAr}
-            className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-[#1D63DC] hover:bg-blue-100"
-          >
-            Mode AR Koridor
-          </button>
         </div>
       </div>
 

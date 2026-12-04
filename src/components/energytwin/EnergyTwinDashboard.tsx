@@ -38,7 +38,6 @@ import type {
 } from "@/lib/energytwin/types";
 import AboutModal from "./AboutModal";
 import AlertsPane from "./AlertsPane";
-import ArModal from "./ArModal";
 import Building3D, { type Building3DHandle } from "./Building3D";
 import CameraGridView from "./CameraGridView";
 import KpiPanel from "./KpiPanel";
@@ -99,8 +98,6 @@ export default function EnergyTwinDashboard() {
   );
   const [activeNav, setActiveNav] = useState<NavPageKey>("dashboard");
   const [activeTab, setActiveTab] = useState<TabKey>("room");
-  const [arOpen, setArOpen] = useState(false);
-  const [arFloor, setArFloor] = useState(2);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [operatorMenuOpen, setOperatorMenuOpen] = useState(false);
   const [flashSeq, setFlashSeq] = useState(0);
@@ -304,7 +301,6 @@ export default function EnergyTwinDashboard() {
     sim.rooms.forEach((r) => {
       r.force = null;
     });
-    setArOpen(false);
     syncUi();
   }, [clearStoryTimers, getSim, syncUi]);
 
@@ -431,14 +427,11 @@ export default function EnergyTwinDashboard() {
         }
         setActiveTab("alerts");
       } else if (stepIdx === 6) {
-        const r = findRoom(sim, "3.02");
-        if (r?.pendingAlert) {
-          operatorAct(sim, r.pendingAlert, "off", nowMs);
+        // Operator turns off the AC from step 6's alert, then the day ends.
+        const r302 = findRoom(sim, "3.02");
+        if (r302?.pendingAlert) {
+          operatorAct(sim, r302.pendingAlert, "off", nowMs);
         }
-        setArFloor(3);
-        setArOpen(true);
-      } else if (stepIdx === 7) {
-        setArOpen(false);
         sim.rooms.forEach((r) => {
           r.force = null;
         });
@@ -525,7 +518,6 @@ export default function EnergyTwinDashboard() {
       if (!sim) return;
 
       if (e.key === "Escape") {
-        setArOpen(false);
         setAboutOpen(false);
         setOperatorMenuOpen(false);
         if (sim.story >= 0) {
@@ -866,19 +858,8 @@ export default function EnergyTwinDashboard() {
                         onClick={() => goStoryStep(0)}
                         className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 font-semibold text-[#1D63DC] hover:bg-blue-50"
                       >
-                        <span>Mulai demo pitch (8 langkah)</span>
+                        <span>Mulai demo pitch ({STORY_STEPS.length} langkah)</span>
                         <span>→</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOperatorMenuOpen(false);
-                          setArOpen(true);
-                        }}
-                        className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
-                      >
-                        <span>Mode AR (HP)</span>
-                        <span>AR</span>
                       </button>
                       <button
                         type="button"
@@ -987,22 +968,6 @@ export default function EnergyTwinDashboard() {
                     onSelectRoom={handleSelectRoom}
                   />
 
-                  {/* Floating Legend Box */}
-                  <div
-                    className="pointer-events-none absolute top-2 left-1 z-10 space-y-1 rounded-2xl border border-slate-200/90 bg-slate-50/92 px-3.5 py-2.5 text-[11.5px] text-slate-700 shadow-xs backdrop-blur-xs"
-                    aria-label="Arti warna status ruangan"
-                  >
-                    {LEGEND_ITEMS.map((item) => (
-                      <div key={item.key} className="flex items-center gap-2">
-                        <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ background: item.color }}
-                        />
-                        <span>{item.label}</span>
-                      </div>
-                    ))}
-                  </div>
-
                   {!activeStory && (
                     <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-slate-200/80 bg-white/85 px-2.5 py-1 text-[11px] text-slate-500">
                       Seret untuk memutar · scroll untuk zoom · klik ruangan
@@ -1060,6 +1025,22 @@ export default function EnergyTwinDashboard() {
                     </div>
                   )}
                 </div>
+
+                {/* Color legend, kept below the 3D view so it never covers the building */}
+                <ul
+                  className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3 text-[11.5px] text-slate-600"
+                  aria-label="Arti warna status ruangan"
+                >
+                  {LEGEND_ITEMS.map((item) => (
+                    <li key={item.key} className="flex items-center gap-1.5">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ background: item.color }}
+                      />
+                      <span>{item.label}</span>
+                    </li>
+                  ))}
+                </ul>
               </section>
 
               {/* Right Column */}
@@ -1170,7 +1151,6 @@ export default function EnergyTwinDashboard() {
               rooms={snapshot.rooms}
               timeMinutes={snapshot.t}
               onInspectRoom={(id) => handleSelectRoom(id, true)}
-              onOpenAr={() => setArOpen(true)}
             />
           )}
 
@@ -1191,15 +1171,6 @@ export default function EnergyTwinDashboard() {
           )}
         </div>
       </div>
-
-      <ArModal
-        open={arOpen}
-        arFloor={arFloor}
-        timeMinutes={snapshot.t}
-        rooms={snapshot.rooms}
-        onChangeFloor={setArFloor}
-        onClose={() => setArOpen(false)}
-      />
 
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>

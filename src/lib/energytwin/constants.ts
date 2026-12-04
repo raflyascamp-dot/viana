@@ -170,11 +170,7 @@ export const STORY_STEPS: StoryStepMeta[] = [
     text: "Di tahap awal, sistem tidak mematikan AC sendiri. Operator di ruang kontrol menerima peringatan ruangan kosong, lalu memilih mematikan AC atau menunda 30 menit.",
   },
   {
-    title: "7. Mode AR untuk petugas lapangan",
-    text: "Petugas sarana prasarana mengarahkan ponsel ke koridor dan melihat jumlah orang serta daya AC tiap ruangan tanpa membuka dasbor.",
-  },
-  {
-    title: "8. Laporan akhir hari",
+    title: "7. Laporan akhir hari",
     text: "Laporan penghematan per ruangan bisa diunduh sebagai CSV untuk pimpinan kampus. Biaya layanan: setup Rp25 juta per gedung, kit IoT Rp1 juta per AC, dan langganan Rp30.000 per AC per bulan.",
   },
 ];

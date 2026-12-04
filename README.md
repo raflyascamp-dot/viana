@@ -10,7 +10,7 @@ Semua data berasal dari simulasi. Belum ada kamera, broker MQTT, atau AC sungguh
 - Simulasi satu hari kerja (07:00 sampai 18:00) dengan jeda ruang kosong 15 menit dan mode hemat 25–26 °C. Mode kendali bisa otomatis atau konfirmasi operator.
 - Perhitungan memakai angka dari proposal: tarif B-2/TR Rp1.444,70/kWh dan faktor emisi 0,88 kg CO₂/kWh.
 - Halaman Monitoring (target pilot Tabel 5.2), Camera, dan Settings (kalkulator investasi dengan harga hibrida proposal).
-- Mode AR, ekspor CSV, dan demo pitch 8 langkah.
+- Ekspor CSV dan demo pitch 7 langkah.
 
 ## Struktur
 
