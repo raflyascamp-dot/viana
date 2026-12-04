@@ -73,9 +73,9 @@ export default function PipelinePane({ log, flowHot }: PipelinePaneProps) {
         <h4 className="mb-1.5 text-xs font-bold text-slate-700">
           Log kejadian (terbaru di atas)
         </h4>
-        <div className="max-h-[340px] space-y-1.5 overflow-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 font-mono text-[11px] leading-relaxed custom-scroll">
+        <div className="max-h-[340px] space-y-1.5 overflow-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 num text-[11px] leading-relaxed custom-scroll">
           {!log.length ? (
-            <p className="py-4 text-center font-sans text-xs text-slate-500">
+            <p className="py-4 text-center text-xs text-slate-500">
               Log masih kosong. Jalankan simulasi untuk melihat aliran data.
             </p>
           ) : (

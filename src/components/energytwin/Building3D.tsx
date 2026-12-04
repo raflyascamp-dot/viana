@@ -9,6 +9,7 @@ import {
   CSS_COLORS,
   HOME_CAMERA,
 } from "@/lib/energytwin/constants";
+import { canvasFont } from "@/lib/energytwin/font";
 import { rng, roundRectPath } from "@/lib/energytwin/format";
 import type { RoomState, RoomStatusKey, SimState } from "@/lib/energytwin/types";
 
@@ -100,13 +101,13 @@ function drawRoomLabel(
 
   // Room label: Lt.2.01
   ctx.fillStyle = isSelected ? "#1D63DC" : "#0F172A";
-  ctx.font = "700 30px Inter, Segoe UI, Arial, sans-serif";
+  ctx.font = canvasFont(700, 30);
   ctx.fillText(`Lt.${room.id}`, 58, 46);
 
   // Power readout: 1.85 kW (or AC mati)
   const kwText = room.ac ? `${room.kw.toFixed(2)} kW` : "0.00 kW · Off";
   ctx.fillStyle = "#475569";
-  ctx.font = "600 24px Inter, Segoe UI, Arial, sans-serif";
+  ctx.font = canvasFont(600, 24);
   ctx.fillText(kwText, 58, 78);
 
   vis.labelTex.needsUpdate = true;
@@ -330,6 +331,13 @@ export default function Building3D({
     );
 
     const visuals: Record<string, RoomVisual> = {};
+    // Room labels are drawn on canvases; redraw them once Inter has loaded so
+    // they never stay in the fallback font.
+    let fontsReady = false;
+    let labelsUseLoadedFont = false;
+    document.fonts?.ready.then(() => {
+      fontsReady = true;
+    });
 
     sim.rooms.forEach((r) => {
       const p = roomPos(r);
@@ -533,6 +541,7 @@ export default function Building3D({
         const kwText = r.ac ? r.kw.toFixed(2) : "off";
 
         const needsLabel =
+          (fontsReady && !labelsUseLoadedFont) ||
           o.lastOcc !== r.occ ||
           o.lastKwText !== kwText ||
           o.lastAc !== r.ac ||
@@ -579,6 +588,7 @@ export default function Building3D({
           drawRoomLabel(o, r, isSel);
         }
       });
+      if (fontsReady) labelsUseLoadedFont = true;
 
       for (let f = 1; f <= 3; f++) {
         const hidden = cur.floor !== 0 && f > cur.floor;

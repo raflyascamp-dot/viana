@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { canvasFont } from "@/lib/energytwin/font";
 import type { HourlyStat } from "@/lib/energytwin/types";
 
 interface HourlyChartProps {
@@ -42,7 +43,7 @@ export default function HourlyChart({
 
     g.strokeStyle = "#E2E8F0";
     g.fillStyle = "#64748B";
-    g.font = "600 10px Inter, Segoe UI, sans-serif";
+    g.font = canvasFont(600, 10);
     g.lineWidth = 1;
 
     for (let i = 0; i <= 4; i++) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { canvasFont } from "@/lib/energytwin/font";
 import { fmtT, rng } from "@/lib/energytwin/format";
 import type { RoomState } from "@/lib/energytwin/types";
 
@@ -170,7 +171,7 @@ export default function CctvCanvas({
 
     // VIANA AI People Counting Bounding Boxes
     g.lineWidth = 1.8;
-    g.font = "700 10px Consolas, monospace";
+    g.font = canvasFont(700, 10);
     boxes.forEach(([x, y, w, h], i) => {
       g.strokeStyle = "#16A34A";
       g.strokeRect(x, y, w, h);
@@ -188,7 +189,7 @@ export default function CctvCanvas({
     g.fillStyle = "rgba(15, 23, 42, 0.68)";
     g.fillRect(0, H - 22, W, 22);
     g.fillStyle = "#F8FAFC";
-    g.font = "600 10.5px Inter, Segoe UI, sans-serif";
+    g.font = canvasFont(600, 10.5);
     g.fillText(
       `VIANA Object Count: ${room.occ} orang${
         room.occ > 15 ? " (15 ditampilkan)" : ""

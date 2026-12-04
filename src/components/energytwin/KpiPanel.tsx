@@ -101,7 +101,6 @@ export default function KpiPanel({ totals, flashSeq }: KpiPanelProps) {
                 fill="#FFFFFF"
                 fontSize="7.2"
                 fontWeight="700"
-                fontFamily="Inter, Arial, sans-serif"
               >
                 CO₂
               </text>
