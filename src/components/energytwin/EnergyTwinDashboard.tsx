@@ -46,6 +46,7 @@ import PipelinePane from "./PipelinePane";
 import ReportPane from "./ReportPane";
 import RoomPane from "./RoomPane";
 import SettingsView from "./SettingsView";
+import VianaLogo from "./VianaLogo";
 
 interface UiSnapshot {
   t: number;
@@ -642,12 +643,15 @@ export default function EnergyTwinDashboard() {
       <div className="mx-auto flex max-w-[1680px] flex-col gap-4 lg:flex-row">
         {/* Left Floating Sidebar Card (matching reference design) */}
         <aside className="card-surface w-full shrink-0 self-start p-4 lg:w-[205px]">
-          <div className="py-2 text-center">
-            <div className="text-[23px] leading-none font-extrabold tracking-tight text-[#1E56C5]">
-              VIANA
-            </div>
-            <div className="mt-1 text-[13px] font-medium text-[#5A78A8]">
-              EnergyTwin
+          <div className="flex items-center justify-center gap-2.5 py-2">
+            <VianaLogo className="h-11 w-auto shrink-0" />
+            <div>
+              <div className="text-[23px] leading-none font-extrabold tracking-tight text-[#1E56C5]">
+                VIANA
+              </div>
+              <div className="mt-1 text-[13px] font-medium text-[#5A78A8]">
+                EnergyTwin
+              </div>
             </div>
           </div>
 
